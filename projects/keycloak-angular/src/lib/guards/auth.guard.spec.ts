@@ -7,13 +7,7 @@
  */
 
 import { TestBed } from '@angular/core/testing';
-import {
-  ActivatedRouteSnapshot,
-  CanActivateFn,
-  Router,
-  RouterStateSnapshot,
-  UrlTree
-} from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivateFn, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import Keycloak from 'keycloak-js';
 
 import { AuthGuardData, createAuthGuard } from './auth.guard';
@@ -144,8 +138,7 @@ describe('createAuthGuard', () => {
       authData: AuthGuardData
     ): Promise<boolean | UrlTree> => {
       const roles: string[] = route.data['roles'] ?? [];
-      const ok =
-        authData.authenticated && roles.some((r) => authData.grantedRoles.realmRoles.includes(r));
+      const ok = authData.authenticated && roles.some((r) => authData.grantedRoles.realmRoles.includes(r));
       if (ok) {
         return true;
       }
